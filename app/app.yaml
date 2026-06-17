@@ -1,0 +1,20 @@
+command:
+  - streamlit
+  - run
+  - recipient_manager_app.py
+  - --server.port
+  - "8000"
+  - --server.address
+  - "0.0.0.0"
+
+env:
+  - name: DATABRICKS_SERVER_HOSTNAME
+    value: "your-workspace.cloud.databricks.com"
+  - name: DATABRICKS_HTTP_PATH
+    value: "/sql/1.0/warehouses/your_warehouse_id"
+
+resources:
+  - name: sql-warehouse
+    sql_warehouse:
+      id: "your_warehouse_id"
+      permission: CAN_USE
